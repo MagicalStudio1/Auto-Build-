@@ -1,0 +1,33 @@
+{
+	"geode": "v6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "magicalstudio1.auto-deco",
+	"name": "Auto Deco",
+	"version": "v1.0.0",
+	"developer": "MagicalStudio1",
+	"description": "Automatically decorates a level layout with selectable themes.",
+	"tags": ["editor", "utility", "enhancement"],
+	"dependencies": [
+		{
+			"id": "geode.node-ids",
+			"version": ">=v1.10.0",
+			"importance": "required"
+		}
+	],
+	"settings": {
+		"default-density": {
+			"name": "Default intensity",
+			"description": "Starting intensity (0-100%) in the Auto Deco popup.",
+			"type": "int",
+			"default": 60,
+			"min": 0,
+			"max": 100,
+			"control": { "slider": true }
+		}
+	}
+}
