@@ -1,33 +1,39 @@
 {
-	"geode": "v6.0.0",
-	"gd": {
-		"win": "2.2091",
-		"android": "2.2091",
-		"mac": "2.2091",
-		"ios": "2.2091"
-	},
-	"id": "magicalstudio1.auto-deco",
-	"name": "Auto Deco",
-	"version": "v1.0.0",
-	"developer": "MagicalStudio1",
-	"description": "Automatically decorates a level layout with selectable themes.",
-	"tags": ["editor", "utility", "enhancement"],
-	"dependencies": [
-		{
-			"id": "geode.node-ids",
-			"version": ">=v1.10.0",
-			"importance": "required"
-		}
-	],
-	"settings": {
-		"default-density": {
-			"name": "Default intensity",
-			"description": "Starting intensity (0-100%) in the Auto Deco popup.",
-			"type": "int",
-			"default": 60,
-			"min": 0,
-			"max": 100,
-			"control": { "slider": true }
-		}
-	}
+    "geode": "6.0.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "custom.auto_deco",
+    "name": "Auto Deco",
+    "version": "v1.0.0",
+    "developer": "AutoDecoDev",
+    "description": "Automatic level decoration generator with multi-theme presets (Nightmare, Neon, Candy, Voltage, Frost, Fortress, Skyline, Moonlit) directly inside the Geometry Dash Level Editor.",
+    "tags": ["editor", "utility", "enhancement"],
+    "dependencies": {
+        "geode.node-ids": ">=v1.23.3"
+    },
+    "settings": {
+        "default-theme": {
+            "name": "Default Deco Theme",
+            "description": "Default decoration theme selected when opening the Auto Deco popup.",
+            "type": "string",
+            "default": "Neon",
+            "one-of": ["Nightmare", "Neon", "Candy", "Voltage", "Frost", "Fortress", "Skyline", "Moonlit"]
+        },
+        "decorate-structures": {
+            "name": "Decorate Structures by Default",
+            "description": "Enable block & structure detailing when generating decoration.",
+            "type": "bool",
+            "default": true
+        },
+        "decorate-colours": {
+            "name": "Apply Theme Colours by Default",
+            "description": "Automatically tint background, ground, and object color channels to match the chosen theme.",
+            "type": "bool",
+            "default": true
+        }
+    }
 }
