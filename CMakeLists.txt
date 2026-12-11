@@ -8,7 +8,7 @@ else()
 endif()
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-project(AutoDeco VERSION 1.0.0)
+project(Magical VERSION 1.0.0)
 
 file(GLOB_RECURSE SOURCES
     src/*.cpp

@@ -1,6 +1,7 @@
-// Auto Deco - single-file version (all code merged into src/main.cpp)
+// Magical - single-file version (all code merged into src/main.cpp)
 #include <Geode/Geode.hpp>
 #include <Geode/modify/EditorUI.hpp>
+#include <cmath>
 #include <vector>
 #include <string>
 #include <algorithm>
@@ -50,8 +51,12 @@ public:
 };
 
 // Deterministic hash -> [0,1): same layout + theme gives same result every time.
+// Positions are rounded to whole units first: converting an out-of-range float
+// (e.g. x * 73856093.f for any ordinary editor position) to uint32_t is undefined behaviour.
 static float hash01(float x, float y, int salt) {
-    uint32_t h = static_cast<uint32_t>(x * 73856093.f) ^ static_cast<uint32_t>(y * 19349663.f) ^ (salt * 83492791u);
+    auto ix = static_cast<uint32_t>(static_cast<int32_t>(std::lround(x)));
+    auto iy = static_cast<uint32_t>(static_cast<int32_t>(std::lround(y)));
+    uint32_t h = (ix * 73856093u) ^ (iy * 19349663u) ^ (static_cast<uint32_t>(salt) * 83492791u);
     h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15;
     return (h & 0xFFFFFF) / float(0x1000000);
 }
@@ -135,7 +140,7 @@ AutoDecoPopup* AutoDecoPopup::create(LevelEditorLayer* lel) {
 bool AutoDecoPopup::init(LevelEditorLayer* lel) {
     if (!Popup::init(340.f, 220.f, "GJ_square01.png")) return false;
     m_lel = lel;
-    this->setTitle("Auto Deco");
+    this->setTitle("Magical");
 
     auto center = m_mainLayer->getContentSize() / 2;
 
@@ -177,6 +182,13 @@ bool AutoDecoPopup::init(LevelEditorLayer* lel) {
     decoBtn->setPosition(center.width + 70, 35);
     menu->addChild(previewBtn);
     menu->addChild(decoBtn);
+
+    // Honour the "default-theme" setting (previously declared but never read).
+    auto const& themes = allThemes();
+    auto defaultTheme = Mod::get()->getSettingValue<std::string>("default-theme");
+    for (size_t i = 0; i < themes.size(); ++i) {
+        if (defaultTheme == themes[i].name) { m_index = i; break; }
+    }
 
     this->refresh();
     return true;

@@ -6,8 +6,8 @@
         "mac": "2.2091",
         "ios": "2.2091"
     },
-    "id": "custom.auto_deco",
-    "name": "Auto Deco",
+    "id": "magicalstudio1.magical",
+    "name": "Magical",
     "version": "v1.0.0",
     "developer": "AutoDecoDev",
     "description": "Automatic level decoration generator with multi-theme presets (Nightmare, Neon, Candy, Voltage, Frost, Fortress, Skyline, Moonlit) directly inside the Geometry Dash Level Editor.",
@@ -18,10 +18,18 @@
     "settings": {
         "default-theme": {
             "name": "Default Deco Theme",
-            "description": "Default decoration theme selected when opening the Auto Deco popup.",
+            "description": "Default decoration theme selected when opening the Magical popup.",
             "type": "string",
             "default": "Neon",
             "one-of": ["Nightmare", "Neon", "Candy", "Voltage", "Frost", "Fortress", "Skyline", "Moonlit"]
+        },
+        "default-density": {
+            "name": "Default Decoration Density",
+            "description": "Initial intensity (0-100%) of the decoration slider when the popup opens.",
+            "type": "int",
+            "default": 50,
+            "min": 0,
+            "max": 100
         },
         "decorate-structures": {
             "name": "Decorate Structures by Default",
