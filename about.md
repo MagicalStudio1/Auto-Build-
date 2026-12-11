@@ -1,4 +1,4 @@
-# Auto Deco
+# Magical
 
 Generate styled block detailing, glow, and color channels in one click inside the Geometry Dash Level Editor.
 
